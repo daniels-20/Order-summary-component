@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Order summary card</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito:ital@0;1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+    body {
+      font-family: "Red Hat Display", sans-serif;
+      box-sizing: border-box;
+      background: hsl(225, 100%, 94%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    .overlay-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: -1;
+    }
+
+    .order-card-cn {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .order-card-img {
+      width: 100%;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    .order-card-details {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 30px;
+      background-color: hsl(225, 100%, 98%);
+      padding: 50px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .order-card-info {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .order-card-info h1 {
+      color: hsl(223, 47%, 23%);
+      font-size: 28px;
+      line-height: 40px;
+      font-weight: bold;
+    }
+
+    .order-card-info p {
+      color: hsl(224, 23%, 55%);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 28px;
+    }
+
+    .order-card-plan {
+      background-color: hsla(225, 100%, 94%, 0.13);
+      border-radius: 10px;
+      width: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .plan-type {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .plan-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .plan-price h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: hsl(223, 47%, 23%);
+    }
+
+    .plan-price span {
+      color: hsl(224, 23%, 55%);
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .change {
+      color: hsl(245, 75%, 52%);
+      font-size: 16px;
+      font-weight: 400;
+      transition: all 0.5s;
+    }
+
+    .change:hover {
+      color: hsla(245, 75%, 52%, 0.603);
+      text-decoration: none;
+    }
+
+    .plan-payment-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 30px;
+    }
+
+    .plan-payment-btns button {
+      width: 100%;
+      padding: 20px;
+      background-color: hsl(245, 75%, 52%);
+      color: #fff;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-weight: 400;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.5s;
+    }
+
+    .plan-payment-btns button:hover {
+      background-color: hsla(245, 75%, 52%, 0.603);
+    }
+
+    .cancel-order {
+      color: hsl(224, 23%, 55%);
+      font-size: 16px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: all 0.5s;
+    }
+
+    .cancel-order:hover {
+      color: hsl(223, 47%, 23%);
+    }
+
+    .attribution { 
+      font-size: 11px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .attribution a { color: hsl(228, 45%, 44%); }
+
+    @media screen and (max-width: 440px) {
+      body {
+        margin: 0 20px;
+      }
+      .order-card-cn {
+        max-width: 100%;
+      }
+      .order-card-details {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="images/pattern-background-desktop.svg" alt="pattern-background" class="overlay-bg">
+  <section class="order-card-cn">
+    <img src="images/illustration-hero.svg" alt="music image" class="order-card-img">
+
+    <div class="order-card-details">
+      <div class="order-card-info">
+        <h1>Order Summary</h1>
+        <p>You can now listen to millions of songs, audiobooks, and podcasts on any device anywhere you like!</p>
+      </div>
+
+      <div class="order-card-plan">
+        <div class="plan-type">
+          <img src="images/icon-music.svg" alt="music icon">
+          <div class="plan-price">
+            <h2>Annual Plan</h2>
+            <span>$59.99/year</span>
+          </div>
+        </div>
+        <a href="" class="change">change</a>
+      </div>
+
+      <div class="plan-payment-btns">
+        <button>Proceed to Payment</button>
+        <a href="" class="cancel-order">Cancel Order</a>
+      </div>
+    </div>
+  </section>
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </div>
+</body>
+</html>
